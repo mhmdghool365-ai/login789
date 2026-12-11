@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أُورا فاشن | AURA FASHION - متجر الأزياء والتسويق الذكي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+        .glass {
+            background: rgba(24, 24, 27, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-gold {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.12), rgba(147, 51, 234, 0.12));
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #fbbf24, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #d97706, #9333ea);
+            color: white;
+            box-shadow: 0 4px 20px rgba(147, 51, 234, 0.35);
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(168, 85, 247, 0.4); }
+        }
+        .glow-effect { animation: pulseGlow 4s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-40 glass border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-purple-600 flex items-center justify-center text-white font-black text-xl shadow-lg">
+                    A
+                </div>
+                <div>
+                    <h1 class="text-xl font-black tracking-wide text-white">أُورا فاشن <span class="text-amber-400 text-sm font-bold">AI</span></h1>
+                    <p class="text-xs text-zinc-400">متجر الأزياء والتسويق الذكي</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="hidden md:flex items-center gap-2 bg-zinc-900/90 p-1.5 rounded-2xl border border-zinc-800">
+                <button onclick="switchTab('store')" id="btn-store" class="nav-btn tab-active px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-shirt"></i> واجهة المتجر
+                </button>
+                <button onclick="switchTab('stylist')" id="btn-stylist" class="nav-btn text-zinc-400 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> التسويق الشخصي الذكي
+                </button>
+                <button onclick="switchTab('campaigns')" id="btn-campaigns" class="nav-btn text-zinc-400 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-bullhorn"></i> صانع الحملات الإعلانية
+                </button>
+                <button onclick="switchTab('analytics')" id="btn-analytics" class="nav-btn text-zinc-400 hover:text-white px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line"></i> تحليل السوق وسلوك العملاء
+                </button>
+            </nav>
+
+            <!-- Cart Button -->
+            <button onclick="toggleCart()" class="relative glass px-4 py-2.5 rounded-xl hover:border-amber-500/50 transition flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-amber-400 text-lg"></i>
+                <span class="hidden sm:inline text-sm font-bold">الحقيبة</span>
+                <span id="cart-count" class="bg-gradient-to-r from-amber-500 to-purple-600 text-white text-xs font-black w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div class="flex md:hidden overflow-x-auto gap-2 px-4 pb-3">
+            <button onclick="switchTab('store')" id="m-btn-store" class="nav-btn tab-active whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold">المتجر</button>
+            <button onclick="switchTab('stylist')" id="m-btn-stylist" class="nav-btn bg-zinc-900 text-zinc-400 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold">التسويق الشخصي</button>
+            <button onclick="switchTab('campaigns')" id="m-btn-campaigns" class="nav-btn bg-zinc-900 text-zinc-400 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold">الحملات الإعلانية</button>
+            <button onclick="switchTab('analytics')" id="m-btn-analytics" class="nav-btn bg-zinc-900 text-zinc-400 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold">تحليل السوق</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ==================== TAB 1: STOREFRONT ==================== -->
+        <section id="tab-store" class="tab-content space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative rounded-3xl overflow-hidden glass-gold p-8 md:p-12 glow-effect">
+                <div class="max-w-2xl space-y-5 relative z-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30">
+                        <i class="fa-solid fa-sparkles"></i> تشكيلة خريف وشتاء 2026 المعززة بالذكاء الاصطناعي
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-black leading-tight">
+                        أناقة عصرية مصممة <span class="gradient-text">خصيصاً لذوقك</span>
+                    </h2>
+                    <p class="text-zinc-300 text-base md:text-lg leading-relaxed">
